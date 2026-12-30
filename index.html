@@ -1,0 +1,251 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Prateee x Mouleee</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    }
+
+    body {
+    margin: 0;
+    background: #050009;
+    overflow: hidden;
+    height: 100vh;
+    font-family: Georgia,serif;
+}
+
+h1{
+    position: absolute;
+    top: 35px;
+    width: 100%;
+    text-align: center;
+    color:#ff83c5;
+    font-size: clamp(25px, 7vw, 42px);
+    text-shadow: 0 0 15px #ff168b;
+}
+
+.garden {
+     position: absolute;
+     bottom: 0;
+     left: 50%;
+     width: 100%;
+     height: 65vh;
+     transform: translateX(-50%);
+    }
+
+.flower {
+    position: absolute;
+    width:0;
+    height:0;
+    bottom: 0;
+    left:50%;
+    transform-origin: bottom center;
+    animation:grow 2s ease-out forwards;
+}
+.stem{
+    position: absolute;
+    bottom: 0;
+    left:-2px;
+    width:4px;
+    height: var(--height);
+    background: linear-gradient(#83e878, #176b36);
+    border-radius: 50%;
+    transform-origin: bottom;
+    animation: stemGrow 2s ease-out forwards;
+}
+.head{
+    position:absolute;
+    bottom: var(--height);
+    left: -60px;
+    width: 120px;
+    height:120px;
+    transform:scale(0);
+    animation:bloom 1.5s ease-out forwards;
+    animation-delay:1.5s;
+}
+
+.petal{
+    position:absolute;
+    width:40px;
+    height:55px;
+    left:27px;
+    top:0;
+    background: var(--colour);
+    border-radius: 50% 50% 45% 45%;
+    transform-origin:50% 38px;
+    box-shadow:0 0 9px var(--colour);
+}
+
+.petal:nth-child(1) {transform: rotate(0deg);}
+.petal:nth-child(2){transform:rotate(45deg);}
+.petal:nth-child(3){transform:rotate(90deg);}
+.petal:nth-child(4){transform:rotate(135deg);}
+.petal:nth-child(5) {transform:rotate(180deg);}
+.petal:nth-child(6){transform:rotate(225deg);}
+.petal:nth-child(7){transform:rotate(270deg);}
+.petal:nth-child(8){transform:rotate(315deg);}
+
+.centre{
+    position: absolute;
+    width: 30px;
+    height:30px;
+    background: #ffe36a;
+    border-radius: 50%;
+    left: 30px;
+    top:30px;
+    box-shadow: 0 0 10px gold;
+}
+
+@keyframes stemGrow {
+    from { height: 0;}
+    to{height: var(--height);}
+}
+
+@keyframes bloom {
+    5% {transform: scale(0) rotate(-40deg);}
+    70% { transform: scale(1.2) rotate(10deg);}
+    100% {transform: scale(1) rotate(0deg);}
+}
+
+@keyframes grow{
+    from{opacity:0;}
+    to{opacity:1;}
+}
+
+.heart{
+    position: absolute;
+    color:#ff5da2;
+    animation:float 5s linear infinite;
+}
+
+@keyframes float{
+    from{transform: translateY(100vh); opacity: 0; }
+    30% {opacity: 1; }
+    to{transform: translateY(-20vh);opacity:0;}
+}
+.final-photo {
+    display: none;
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    width: 85vw;
+    height: 85vh;
+    object-fit: contain;
+    transform: translate(-50%, -50%) scale(0.85);
+    border: 3px solid #ff83c5;
+    border-radius: 18px;
+    box-shadow: 0 0 25px #ff168b;
+    z-index: 9999;
+    opacity: 0;
+}
+
+.final-photo.show {
+    display: block;
+    animation: romanticReveal 2.5s ease forwards;
+}
+
+@keyframes romanticReveal {
+    from {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(0.85);
+    }
+    to {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1);
+    }
+}
+</style>
+</head>
+
+<body>
+
+<h1>Prateee × Mouleee ❤️‍🩹🤗</h1>
+
+<div class="garden" id="garden"></div>
+<img src="us.jpeg" id="ourPhoto" class="final-photo">
+
+<script>
+const garden=document.getElementById("garden");
+
+const flowers=[
+    {x:-100,h:280,c:"#ff365e"},
+    {x:-65, h:360, c:"#ff8acb"},
+    {x:-30, h:300, c:"#ffd447"},
+    {x:0, h:420, c:"#bd65ff"},
+    {x:35, h:330, c:"#ff477e"},
+    {x:70, h:380, c:"#fff0d0"},
+    {x:105, h:290, c:"#ff9b32"},
+    {x:-145, h:245, c:"#ff65aa"},
+    {x:145, h:260, c:"#a77aff"}
+];
+
+flowers.forEach((f,i)=>{
+    let flower=document.createElement("div");
+    flower.className="flower";
+    flower.style.left = "calc(50% + " + f.x + "px)";
+    flower.style.setProperty("--height",f.h+"px");
+    flower.style.animationDelay=(i*0.5)+"s";
+
+    let stem=document.createElement("div");
+    stem.className="stem";
+
+    let head=document.createElement("div");
+    head.className="head";
+    head.style.setProperty("--colour",f.c);
+    head.style.animationDelay=(i*0.5+1.5)+"s";
+
+    for(let j=0;j<8;j++){
+        let petal=document.createElement("div");
+        petal.className="petal";
+        head.appendChild(petal);
+    }
+        let centre = document.createElement("div");
+        centre.className = "centre";
+        head.appendChild(centre);
+        flower.appendChild(stem);
+        flower.appendChild(head);
+        garden.appendChild(flower);
+        });
+    for(let i=0;i<12;i++) {
+        let heart=document.createElement("div");
+        heart.className= "heart";
+        heart.innerHTML="♥";
+        heart.style.left=Math.random()*100+"%";
+        heart.style.animationDelay=Math.random()*5+"s";
+        heart.style.fontSize="15px";
+        document.body.appendChild(heart);
+    }
+   setTimeout(() => {
+    document.getElementById("ourPhoto").classList.add("show");
+}, 12000);
+// Music
+const music = document.getElementById("music");
+
+music.volume = 0.7;
+
+document.addEventListener("click", function startMusic() {
+
+    music.play().then(() => {
+        console.log("Music playing!");
+    }).catch(error => {
+        console.log("Music error:", error);
+    });
+
+}, { once: true });
+
+setTimeout(() => {
+    music.pause();
+    music.currentTime = 0;
+}, 15000);
+</script>
+    <audio id="music" preload="auto" loop>
+    <source src="./song.mp3" type="audio/mpeg">
+</audio>
+
+    </body>
+    </html>
+    
