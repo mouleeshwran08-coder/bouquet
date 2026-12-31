@@ -239,9 +239,38 @@ flowers.forEach((f,i)=>{
         heart.style.fontSize="15px";
         document.body.appendChild(heart);
     }
-   setTimeout(() => {
-    document.getElementById("ourPhoto").classList.add("show");
-}, 12000);
+   const photo = document.getElementById("ourPhoto");
+
+const photos = [
+    "us.jpeg",
+    "photo2.jpeg",
+    "photo3.jpeg",
+    "photo4.jpeg"
+];
+
+let currentPhoto = 0;
+
+setTimeout(() => {
+    photo.classList.add("show");
+
+    setTimeout(() => {
+        photo.style.animation = "none";
+        photo.style.transition = "opacity 1s ease";
+
+        setInterval(() => {
+            photo.style.opacity = "0";
+
+            setTimeout(() => {
+                currentPhoto = (currentPhoto + 1) % photos.length;
+                photo.src = photos[currentPhoto];
+                photo.style.opacity = "1";
+            }, 1000);
+
+        }, 5000);
+
+    }, 2500);
+
+}, 15000);
 // Music
 const music = document.getElementById("music");
 
