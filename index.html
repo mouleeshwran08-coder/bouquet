@@ -152,6 +152,7 @@ h1{
     box-shadow: 0 0 25px #ff168b;
     z-index: 9999;
     opacity: 0;
+    transition:opacity 1.5s ease-in-out;
 }
 
 .final-photo.show {
@@ -241,6 +242,8 @@ flowers.forEach((f,i)=>{
     }
    const photo = document.getElementById("ourPhoto");
 
+const photo = document.getElementById("ourPhoto");
+
 const photos = [
     "us.jpeg",
     "photo2.jpg",
@@ -254,19 +257,34 @@ setTimeout(() => {
 
     photo.src = photos[0];
     photo.style.display = "block";
-    photo.style.opacity = "1";
 
-    setInterval(() => {
+    requestAnimationFrame(() => {
+        photo.style.opacity = "1";
+    });
 
-        photo.style.opacity = "0";
+    function nextPhoto() {
 
         setTimeout(() => {
-            currentPhoto = (currentPhoto + 1) % photos.length;
-            photo.src = photos[currentPhoto];
-            photo.style.opacity = "1";
-        }, 1000);
 
-    }, 6000);
+            photo.style.opacity = "0";
+
+            setTimeout(() => {
+
+                currentPhoto = (currentPhoto + 1) % photos.length;
+                photo.src = photos[currentPhoto];
+
+                requestAnimationFrame(() => {
+                    photo.style.opacity = "1";
+                });
+
+                nextPhoto();
+
+            }, 1500);
+
+        }, 5000);
+    }
+
+    nextPhoto();
 
 }, 12000);
 // Music
