@@ -18,13 +18,16 @@
     font-family: Georgia,serif;
 }
     .love-note {
+    position: absolute;
+    top: 75px;
+    width: 100%;
     color: #ff83c5;
     font-size: 22px;
     text-align: center;
     font-family: Georgia, serif;
-    margin-bottom: 10px;
     text-shadow: 0 0 12px #ff168b;
-    }
+    z-index: 10;
+}
 
 h1{
     position: absolute;
@@ -175,7 +178,16 @@ h1{
 
 <div class="garden" id="garden"></div>
 <img src="us.jpeg" id="ourPhoto" class="final-photo">
+<audio id="bgMusic" src="song.mp3" preload="auto"></audio>
 
+<button onclick="document.getElementById('bgMusic').play()"
+style="position:fixed; bottom:20px; left:50%;
+transform:translateX(-50%); z-index:10000;
+background:#ff168b; color:white; border:none;
+padding:12px 20px; border-radius:25px; font-size:16px;">
+🎵 Play our song 💗
+</button>
+    
 <script>
 const garden=document.getElementById("garden");
 
