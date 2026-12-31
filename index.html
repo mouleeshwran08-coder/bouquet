@@ -251,26 +251,24 @@ const photos = [
 let currentPhoto = 0;
 
 setTimeout(() => {
-    photo.classList.add("show");
 
-    setTimeout(() => {
-        photo.style.animation = "none";
-        photo.style.transition = "opacity 1s ease";
+    photo.src = photos[0];
+    photo.style.display = "block";
+    photo.style.opacity = "1";
 
-        setInterval(() => {
-            photo.style.opacity = "0";
+    setInterval(() => {
 
-            setTimeout(() => {
-                currentPhoto = (currentPhoto + 1) % photos.length;
-                photo.src = photos[currentPhoto];
-                photo.style.opacity = "1";
-            }, 1000);
+        photo.style.opacity = "0";
 
-        }, 5000);
+        setTimeout(() => {
+            currentPhoto = (currentPhoto + 1) % photos.length;
+            photo.src = photos[currentPhoto];
+            photo.style.opacity = "1";
+        }, 1000);
 
-    }, 2500);
+    }, 6000);
 
-}, 15000);
+}, 12000);
 // Music
 const music = document.getElementById("music");
 
